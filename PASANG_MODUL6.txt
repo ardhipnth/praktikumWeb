@@ -1,0 +1,39 @@
+PASANG FRONTEND FLIPPLAY MODUL 6
+
+1. Extract isi ZIP ini ke folder project Laravel yang sedang dipakai:
+   D:\laragon\www\modul6\FlipPlay-Laravel
+   Pilih merge/replace jika Windows bertanya. Jangan menimpa file .env aktif.
+
+2. Pastikan .env project aktif berisi:
+   APP_URL=http://127.0.0.1:8000
+   DB_DATABASE=flipplay_modul6
+   DB_USERNAME=root
+   DB_PASSWORD=
+   FILESYSTEM_DISK=public
+   JWT_SECRET=(biarkan secret yang sudah dibuat lewat php artisan jwt:secret)
+
+3. Di PowerShell terminal backend (folder project):
+   php artisan optimize:clear
+   php artisan db:seed
+   php artisan storage:link
+   php artisan serve
+
+   Jangan jalankan migrate:fresh lagi karena database sudah dimigrasikan. db:seed cukup menambahkan data contoh dan aman dijalankan ulang.
+
+4. Buka PowerShell terminal kedua:
+   cd D:\laragon\www\modul6\FlipPlay-Laravel\frontend
+   php -S 127.0.0.1:5500 -t .
+
+5. Buka browser:
+   http://127.0.0.1:5500
+
+6. Akun demo:
+   User:    test@example.com / password
+   Creator: creator@flipplay.test / Creator123!
+
+7. Jika backend memakai port/domain lain, ubah satu nilai API_BASE_URL di:
+   frontend\assets\js\config.js
+
+8. Jika frontend dijalankan dari port selain 5500, tambahkan origin itu di config\cors.php.
+
+Catatan: ZIP ini adalah patch/penambahan untuk project Laravel yang sudah ada, bukan project Laravel baru. File .env aktif dan APP_KEY/JWT_SECRET tidak perlu diganti.

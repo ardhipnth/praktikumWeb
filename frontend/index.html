@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="FlipPlay — discover stories worth staying up for.">
+  <title>FlipPlay — Discover your next story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="FlipPlay home"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a class="nav-link active" href="#home">Discover</a><a class="nav-link" href="#catalog">Explore</a><a class="nav-link creator-nav hidden" href="#creator">Creator Studio <span class="nav-dot"></span></a></nav>
+    <div class="top-actions"><span class="user-chip hidden" id="userChip"></span><button class="btn btn-ghost" id="loginOpen">Log in</button><button class="btn btn-primary" id="registerOpen">Get started <span>↗</span></button><button class="btn btn-ghost hidden" id="logoutBtn">Log out</button></div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR NEXT OBSESSION STARTS HERE</div>
+        <h1>Stories that<br>stay <span class="gradient-text">with you.</span></h1>
+        <p class="hero-desc">Find your next favorite anime, manga, novel, and drama. A universe of stories, curated for your kind of escape.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-large" href="#catalog">Explore collection <span>→</span></a><button class="btn btn-outline btn-large" id="heroJoin">Join FlipPlay</button></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>✦</span><span>◈</span><span>✧</span></div><div><strong id="mediaCount">Your story universe</strong><small>One place. Endless worlds.</small></div></div>
+      </div>
+      <div class="hero-art" aria-label="Featured stories artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="poster poster-back"><span class="poster-kicker">VOL. 02</span><b>BEYOND<br>THE STARS</b><small>A story to remember</small></div>
+        <div class="poster poster-front"><span class="poster-kicker">FLIPPLAY ORIGINAL</span><div class="poster-symbol">✦</div><b>THE<br>OTHER<br>SIDE</b><small>Discover a new world</small></div>
+        <div class="floating-tag tag-top">✦ CURATED FOR YOU</div><div class="floating-tag tag-bottom"><span class="tag-icon">▶</span><span><b>Find your next favorite</b><small>Start exploring today</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip"><div><strong id="statTitles">—</strong><span>Stories to discover</span></div><i></i><div><strong>04</strong><span>Ways to escape</span></div><i></i><div><strong>∞</strong><span>Worlds to explore</span></div></section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Find your <span class="gradient-text">next world.</span></h2><p>Handpicked stories for every mood.</p></div><div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles or creators..."></label></div></div>
+      <div class="filter-row" id="filterRow"><button class="filter-pill active" data-filter="all">All stories</button><button class="filter-pill" data-filter="anime">Anime</button><button class="filter-pill" data-filter="manga">Manga</button><button class="filter-pill" data-filter="novel">Novel</button><button class="filter-pill" data-filter="drama">Drama</button></div>
+      <div class="status-line" id="catalogStatus" aria-live="polite">Loading collection…</div>
+      <div class="media-grid" id="mediaGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✧</div><h3>No stories found</h3><p>Try another keyword or category. Your next favorite is out there.</p><button class="btn btn-outline" id="resetFilters">Clear filters</button></div>
+    </section>
+
+    <section class="creator-banner"><div class="banner-orb"></div><div><div class="eyebrow">HAVE A STORY TO SHARE?</div><h2>Make room for<br><span class="gradient-text">your imagination.</span></h2><p>Bring your worlds to FlipPlay. Create, publish, and manage your collection in one place.</p></div><button class="btn btn-light btn-large" id="bannerJoin">Become a creator <span>↗</span></button></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a><p>Stories connect us to worlds beyond our own.</p><span>© 2026 FlipPlay</span></footer>
+
+  <section class="studio-view hidden" id="creatorView">
+    <div class="studio-head"><div><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Creator <span class="gradient-text">Studio.</span></h1><p>Manage your stories and bring new worlds to life.</p></div><button class="btn btn-primary" id="addMediaBtn">＋ Add new story</button></div>
+    <div class="studio-metrics"><div><small>YOUR STORIES</small><strong id="studioCount">0</strong></div><div><small>ROLE</small><strong>Creator</strong></div><div><small>STATUS</small><strong><span class="online-dot"></span> Active</strong></div></div>
+    <div class="studio-table-wrap"><div class="studio-table-head"><h3>Your collection</h3><span>Manage your published content</span></div><div id="studioList" class="studio-list"></div></div>
+  </section>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal auth-modal"><button class="modal-close" data-close="authModal" aria-label="Tutup">×</button><div class="modal-brand"><span class="brand-mark">F</span></div><div class="eyebrow">WELCOME TO FLIPPLAY</div><h2 id="authTitle">Your next story<br>starts <span class="gradient-text">here.</span></h2><p id="authSubtitle">Log in to continue exploring.</p><div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Log in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div><form id="authForm" novalidate><div class="field" id="nameField"><label for="authName">Full name</label><input id="authName" name="name" autocomplete="name" placeholder="Your name"><small class="field-error"></small></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"><small class="field-error"></small></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><small class="field-error"></small></div><div class="field hidden" id="confirmField"><label for="authConfirm">Confirm password</label><input id="authConfirm" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Repeat your password"><small class="field-error"></small></div><div class="form-alert hidden" id="authAlert"></div><button class="btn btn-primary btn-full" id="authSubmit" type="submit">Log in <span>→</span></button></form><div class="modal-foot">By continuing, you agree to keep the stories flowing.</div></div></div>
+
+  <div class="modal-backdrop hidden" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle"><div class="modal media-modal"><button class="modal-close" data-close="mediaModal" aria-label="Tutup">×</button><div class="eyebrow">CREATOR STUDIO</div><h2 id="mediaModalTitle">Add a new <span class="gradient-text">story.</span></h2><p class="modal-intro">Give your next world a place to be discovered.</p><form id="mediaForm" novalidate><div class="field"><label for="mediaTitle">Title</label><input id="mediaTitle" name="title" maxlength="255" placeholder="e.g. The Silent Horizon"><small class="field-error"></small></div><div class="form-two"><div class="field"><label for="mediaCreator">Creator / Author</label><input id="mediaCreator" name="creator" placeholder="Creator name"><small class="field-error"></small></div><div class="field"><label for="mediaGenre">Genre</label><input id="mediaGenre" name="genre" placeholder="Fantasy, action..."><small class="field-error"></small></div></div><div class="form-two"><div class="field"><label for="mediaYear">Release year</label><input id="mediaYear" name="release_year" type="number" min="1900" max="2100" placeholder="2026"><small class="field-error"></small></div><div class="field"><label for="mediaType">Category</label><select id="mediaType" name="type"><option value="">Choose category</option><option value="anime">Anime</option><option value="manga">Manga</option><option value="novel">Novel</option><option value="drama">Drama</option></select><small class="field-error"></small></div></div><div class="field"><label>Cover artwork <span class="optional">OPTIONAL · JPG, PNG, WEBP · MAX 10 MB</span></label><label class="upload-zone" for="mediaFile"><span class="upload-icon">↑</span><span><b id="uploadTitle">Drop your cover here or browse</b><small id="uploadHint">Recommended: portrait artwork</small></span><input id="mediaFile" name="file_path" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="field-error" id="fileError"></small></div><div class="form-alert hidden" id="mediaAlert"></div><div class="modal-actions"><button class="btn btn-outline" type="button" data-close="mediaModal">Cancel</button><button class="btn btn-primary" id="mediaSubmit" type="submit">Publish story <span>↗</span></button></div></form></div></div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

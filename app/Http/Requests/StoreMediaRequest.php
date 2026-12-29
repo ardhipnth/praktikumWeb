@@ -21,25 +21,21 @@ class StoreMediaRequest extends FormRequest
                 'max:255',
                 'unique:media,title',
             ],
-
             'creator' => [
                 'required',
                 'string',
                 'max:255',
             ],
-
             'genre' => [
                 'required',
                 'string',
                 'max:100',
             ],
-
             'release_year' => [
                 'required',
                 'integer',
                 'between:1900,2100',
             ],
-
             'type' => [
                 'required',
                 Rule::in([
@@ -48,6 +44,12 @@ class StoreMediaRequest extends FormRequest
                     'novel',
                     'drama',
                 ]),
+            ],
+            'file_path' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:10240',
             ],
         ];
     }
@@ -62,6 +64,9 @@ class StoreMediaRequest extends FormRequest
             'release_year.required' => 'Tahun rilis wajib diisi.',
             'type.required' => 'Jenis media wajib diisi.',
             'type.in' => 'Jenis media tidak valid.',
+            'file_path.image' => 'File harus berupa gambar.',
+            'file_path.mimes' => 'Format gambar harus jpg, jpeg, png, atau webp.',
+            'file_path.max' => 'Ukuran gambar maksimal 10 MB.',
         ];
     }
 }

@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "7e3a5b2c-2b70-4bde-9f6a-6a4f2d6c1206",
+    "name": "FlipPlay API - Modul 5 & 6",
+    "description": "Collection pendukung dokumentasi dan pemeriksaan endpoint FlipPlay. Alur demo utama Modul 6 dilakukan melalui frontend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "mediaId", "value": "1" },
+    { "key": "userId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo.user{{$timestamp}}@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/auth/register"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Register returns 201', () => pm.response.to.have.status(201));", "pm.test('Registered role defaults to user', () => pm.expect(pm.response.json().user.role).to.eql('user'));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Login creator demo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"Creator123!\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Login succeeds', () => pm.response.to.have.status(200));", "const json = pm.response.json();", "pm.environment.set('token', json.access_token || '');", "pm.collectionVariables.set('token', json.access_token || '');", "pm.test('JWT is returned', () => pm.expect(json.access_token).to.be.a('string'));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Current user (me)",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/me" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Current user succeeds', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auth/logout" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Logout succeeds', () => pm.response.to.have.status(200));", "pm.collectionVariables.unset('token');"], "type": "text/javascript" } }]
+        }
+      ]
+    },
+    {
+      "name": "Public media",
+      "item": [
+        { "name": "List media", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/media" } },
+        { "name": "Show media", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/media/{{mediaId}}" } }
+      ]
+    },
+    {
+      "name": "Creator Studio (creator token required)",
+      "item": [
+        {
+          "name": "List creator media",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/creator-studio/media" }
+        },
+        {
+          "name": "Create media (JSON, no cover)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman Demo Story\",\n  \"creator\": \"FlipPlay Creator\",\n  \"genre\": \"Adventure\",\n  \"release_year\": 2026,\n  \"type\": \"anime\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/creator-studio/media"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Media created', () => pm.response.to.have.status(201));", "const json = pm.response.json();", "if (json.data && json.data.id) pm.collectionVariables.set('mediaId', json.data.id);"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Update media",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"genre\": \"Adventure · Updated\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/creator-studio/media/{{mediaId}}"
+          }
+        },
+        {
+          "name": "Delete media",
+          "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/creator-studio/media/{{mediaId}}" }
+        }
+      ]
+    },
+    {
+      "name": "User collection (JWT required)",
+      "item": [
+        { "name": "Show user", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users/{{userId}}" } },
+        { "name": "Get user collection", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users/{{userId}}/collection" } },
+        { "name": "Attach media to user collection", "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users/{{userId}}/collection/{{mediaId}}" } },
+        { "name": "Detach media from user collection", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users/{{userId}}/collection/{{mediaId}}" } }
+      ]
+    }
+  ]
+}

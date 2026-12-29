@@ -3,31 +3,45 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\AuthController;
 
-// CRUD Media
-Route::apiResource('media', MediaController::class)
-    ->parameters(['media' => 'media']);
+// PUBLIC ROUTES
+Route::prefix('auth')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Detail pengguna
-Route::get('/users/{user}', [
-    UserController::class,
-    'show'
-]);
+Route::get('/media', [MediaController::class, 'index']);
+Route::get('/media/{media}', [MediaController::class, 'show']);
 
-// Menampilkan koleksi pengguna
-Route::get('/users/{user}/collection', [
-    UserController::class,
-    'collection'
-]);
+// PROTECTED ROUTES
+Route::middleware('auth:api')->group(function () {
 
-// Custom action: attach media
-Route::post('/users/{user}/collection/{media}', [
-    UserController::class,
-    'attach'
-]);
+    // Authentication
+    Route::prefix('auth')->group(function () {
+        Route::get('/me', [AuthController::class, 'me']);
+        Route::post('/logout', [AuthController::class, 'logout']);
+    });
 
-// Custom action: detach media
-Route::delete('/users/{user}/collection/{media}', [
-    UserController::class,
-    'detach'
-]);
+    // User collection
+    Route::get('/users/{user}', [UserController::class, 'show']);
+    Route::get('/users/{user}/collection', [UserController::class, 'collection']);
+
+    Route::post(
+        '/users/{user}/collection/{media}',
+        [UserController::class, 'attach']
+    );
+
+    Route::delete(
+        '/users/{user}/collection/{media}',
+        [UserController::class, 'detach']
+    );
+
+    // CREATOR STUDIO
+    Route::prefix('creator-studio')
+        ->middleware('role:creator')
+        ->group(function () {
+            Route::apiResource('media', MediaController::class)
+                ->parameters(['media' => 'media']);
+        });
+});

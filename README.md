@@ -1,66 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay — Modul 5 & Modul 6 Demo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+FlipPlay adalah aplikasi katalog media (anime, manga, novel, dan drama) dengan REST API Laravel, autentikasi JWT, role `user`/`creator`, Creator Studio, unggah cover, dan frontend JavaScript.
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 12, PHP 8.3+
+- MySQL
+- JWT (`php-open-source-saver/jwt-auth`)
+- Frontend HTML, CSS, JavaScript murni (ES Modules)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Persiapan backend
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Pastikan MySQL Laragon aktif dan database `flipplay_modul6` sudah dibuat. Salin `.env.example` menjadi `.env` bila belum ada, lalu sesuaikan kredensial database. Jangan menimpa `.env` aktif jika sudah berisi konfigurasi lokal yang benar.
 
-## Learning Laravel
+```bash
+composer install
+php artisan key:generate
+php artisan jwt:secret
+php artisan optimize:clear
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Backend berjalan di `http://127.0.0.1:8000`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Jika database sudah dimigrasikan sebelumnya dan hanya ingin menambahkan konten demo:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan db:seed
+```
 
-## Laravel Sponsors
+Seeder bersifat aman dijalankan ulang: akun creator diperbarui berdasarkan email, user demo dibuat jika belum ada, dan konten demo dibuat/diperbarui berdasarkan judul.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 2. Menjalankan frontend
 
-### Premium Partners
+Buka terminal PowerShell kedua:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```powershell
+cd frontend
+php -S 127.0.0.1:5500 -t .
+```
 
-## Contributing
+Buka `http://127.0.0.1:5500` di browser. Frontend memakai satu konfigurasi API di `frontend/assets/js/config.js`:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```js
+export const API_BASE_URL = 'http://127.0.0.1:8000/api';
+```
 
-## Code of Conduct
+Jika alamat backend berubah, ubah nilai tersebut saja.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 3. Akun demo
 
-## Security Vulnerabilities
+| Role | Email | Password |
+|---|---|---|
+| User | `test@example.com` | `password` |
+| Creator | `creator@flipplay.test` | `Creator123!` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Registrasi dari UI selalu menghasilkan role `user`. Role tidak dapat dipilih dari form register. Akun creator disediakan oleh `CreatorSeeder`.
 
-## License
+## 4. Alur demo Modul 6
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Buka frontend, registrasi akun baru, lalu login.
+2. Pastikan halaman Discover menampilkan konten dari API dan menu Creator Studio tidak terlihat untuk role user.
+3. Coba buka `http://127.0.0.1:5500/#creator`; user akan diarahkan kembali dan diberi pesan akses.
+4. Logout, lalu login sebagai creator.
+5. Buka Creator Studio, tambah konten. Coba kirim form kosong untuk melihat validasi per field.
+6. Tambah konten valid dan pilih cover JPG/PNG/WEBP (maksimal 10 MB). Form dikirim sebagai `FormData`.
+7. Pastikan konten baru tampil di Discover dan URL cover dapat dibuka.
+8. Edit atau hapus salah satu konten. Penghapusan meminta konfirmasi.
+9. Saat login sebagai creator, hapus `flipplay_token` dari Application > Local Storage di DevTools, lalu lakukan aksi protected. Aplikasi mengarahkan ke login dengan pesan sesi berakhir.
+10. Login kembali, logout, lalu coba buka Creator Studio. Akses protected harus ditolak.
+
+## 5. CORS dan upload
+
+`config/cors.php` mengizinkan frontend lokal pada port 5500/5501. Jika memakai port lain, tambahkan origin tersebut. Laravel 12 menangani CORS melalui middleware bawaan.
+
+File cover disimpan pada disk `public` di `storage/app/public/media`. Jalankan `php artisan storage:link`; URL publik dikirim oleh API melalui field `file_url`.
+
+Pastikan `.env` lokal menggunakan:
+
+```env
+FILESYSTEM_DISK=public
+```
+
+## 6. Dokumentasi endpoint dan Postman
+
+- Daftar endpoint dan role: [`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md)
+- Importable Postman Collection: [`docs/FlipPlay-Modul6.postman_collection.json`](docs/FlipPlay-Modul6.postman_collection.json)
+
+Postman Collection disertakan sebagai dokumen pendukung sesuai ketentuan modul. Alur demo utama Modul 6 tetap dilakukan melalui frontend.
+
+## 7. Troubleshooting singkat
+
+- `Failed to fetch`: pastikan `php artisan serve` aktif, URL pada `config.js` benar, dan origin frontend sudah ada di `config/cors.php`.
+- 401: login ulang; token tidak ada, kedaluwarsa, atau tidak valid.
+- 403: akun bukan creator; endpoint Creator Studio hanya untuk role creator.
+- Gambar tidak tampil: pastikan `FILESYSTEM_DISK=public`, `php artisan storage:link` sudah dijalankan, dan file ada di `storage/app/public/media`.
+- Port 5500 digunakan: jalankan frontend di 5501 dan tambahkan origin 5501 di CORS.
